@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SSR Demo - 服务端渲染学习示例</title>
+  <style>
+    /* 基础样式 */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+        'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+        sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      color: #333;
+    }
+
+    .app {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      min-height: 100vh;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .header h1 {
+      margin-bottom: 1rem;
+      font-size: 2rem;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      color: white;
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      transition: background 0.3s;
+    }
+
+    .nav a:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .main {
+      padding: 2rem;
+      min-height: calc(100vh - 200px);
+    }
+
+    .page {
+      animation: fadeIn 0.3s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .page h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color: #667eea;
+    }
+
+    .page p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    .info-box {
+      background: #f8f9fa;
+      border-left: 4px solid #667eea;
+      padding: 1.5rem;
+      margin: 2rem 0;
+      border-radius: 4px;
+    }
+
+    .info-box h2 {
+      margin-bottom: 1rem;
+      color: #667eea;
+    }
+
+    .info-box ul,
+    .info-box ol {
+      margin-left: 1.5rem;
+      line-height: 1.8;
+    }
+
+    .info-box li {
+      margin-bottom: 0.5rem;
+    }
+
+    .info-box strong {
+      color: #764ba2;
+    }
+
+    .footer {
+      background: #f8f9fa;
+      padding: 1.5rem;
+      text-align: center;
+      color: #666;
+      border-top: 1px solid #e9ecef;
+    }
+
+    nav {
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 2px solid #e9ecef;
+    }
+
+    nav a {
+      color: #667eea;
+      text-decoration: none;
+      margin-right: 1rem;
+      padding: 0.5rem 1rem;
+      border: 1px solid #667eea;
+      border-radius: 4px;
+      display: inline-block;
+      transition: all 0.3s;
+    }
+
+    nav a:hover {
+      background: #667eea;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <!-- SSR渲染的内容会被插入到这里 -->
+  <div id="root"><!--SSR_CONTENT--></div>
+  
+  <!-- 服务端传递的初始状态（可选） -->
+  <!--SSR_DATA-->
+  
+  <!-- 客户端JavaScript文件 -->
+  <!-- 这个文件会在浏览器中执行，进行水合操作 -->
+  <script src="/static/client-bundle.js"></script>
+</body>
+</html>
+
